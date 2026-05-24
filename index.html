@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mamafa JS Test</title>
+  <meta name="description" content="Mamafa JS Test 是一个用于测试 JavaScript 页面、交互和 GitHub Pages 部署的演示站点。" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --card: rgba(255,255,255,.08);
+      --text: #eef3ff;
+      --muted: #9facbf;
+      --accent: #72f2b3;
+      --accent2: #70a7ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(112,167,255,.28), transparent 32rem),
+        radial-gradient(circle at 78% 18%, rgba(114,242,179,.20), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(860px, 100%);
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(14px);
+    }
+    .badge { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.2rem, 7vw, 5.2rem); line-height: .95; margin: 14px 0 18px; }
+    p { color: var(--muted); font-size: 1.08rem; line-height: 1.8; max-width: 680px; }
+    .panel {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 20px;
+      background: var(--card);
+      display: grid;
+      gap: 14px;
+    }
+    button {
+      width: fit-content;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      color: #04110b;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      font-weight: 800;
+      cursor: pointer;
+    }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">JavaScript / GitHub Pages Test</div>
+    <h1>Mamafa JS Test</h1>
+    <p>
+      这是一个用于测试 JavaScript 页面交互、静态站点部署和 JS.ORG 子域名解析的演示页面。
+      页面包含原生 JavaScript 交互逻辑，目标域名为 <code>mamafa.js.org</code>。
+    </p>
+    <section class="panel">
+      <strong>Live JavaScript Demo</strong>
+      <span id="status">点击按钮测试 JS 是否正常运行。</span>
+      <button id="testButton" type="button">运行测试</button>
+    </section>
+  </main>
+  <script>
+    const button = document.querySelector('#testButton');
+    const status = document.querySelector('#status');
+    let count = 0;
+    button.addEventListener('click', () => {
+      count += 1;
+      status.textContent = `JavaScript 运行正常。测试次数：${count}，时间：${new Date().toLocaleString('zh-CN')}`;
+    });
+  </script>
+</body>
+</html>
